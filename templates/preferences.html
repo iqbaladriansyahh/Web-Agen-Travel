@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pilih Preferensi - Travellip</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #faf8f5;
+            --accent: #c9a96e;
+            --accent-hover: #a07840;
+            --text-primary: #1a1a1a;
+            --text-secondary: #5a5a5a;
+            --border: #E2E8F0;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-primary);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #f0ebe2 0%, #FFFFFF 100%);
+            padding: 40px 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .pref-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .pref-card {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .pref-card:hover {
+            border-color: var(--accent);
+            background: #fdfaf5;
+        }
+
+        .pref-card input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            height: 20px;
+            width: 20px;
+            background-color: #eee;
+            border-radius: 50%;
+        }
+
+        .pref-card:hover input~.checkmark {
+            background-color: #ccc;
+        }
+
+        .pref-card input:checked~.checkmark {
+            background-color: var(--accent);
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .pref-card input:checked~.checkmark:after {
+            display: block;
+            left: 7px;
+            top: 3px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .pref-card input:checked~.pref-content {
+            color: var(--accent);
+        }
+
+        .pref-card:has(input:checked) {
+            border-color: var(--accent);
+            background: #fdfaf5;
+        }
+
+        .pref-content h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .pref-content p {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 16px rgba(201, 169, 110, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(201, 169, 110, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Apa Preferensi Wisata Anda?</h1>
+            <p>Pilih satu atau lebih kategori yang Anda minati agar kami dapat merekomendasikan destinasi terbaik untuk
+                Anda.</p>
+        </div>
+        <div class="form-container">
+            <form action="{{ url_for('save_preferences') }}" method="POST">
+                <div class="pref-grid">
+                    <label class="pref-card">
+                        <input type="checkbox" name="preferences" value="Wisata Budaya">
+                        <span class="checkmark"></span>
+                        <div class="pref-content">
+                            <h3>Wisata Budaya</h3>
+                            <p>Candi, Sejarah, Desa Adat</p>
+                        </div>
+                    </label>
+                    <label class="pref-card">
+                        <input type="checkbox" name="preferences" value="Wisata Petualangan">
+                        <span class="checkmark"></span>
+                        <div class="pref-content">
+                            <h3>Petualangan</h3>
+                            <p>Gunung, Trekking, Safari</p>
+                        </div>
+                    </label>
+                    <label class="pref-card">
+                        <input type="checkbox" name="preferences" value="Wisata Kuliner">
+                        <span class="checkmark"></span>
+                        <div class="pref-content">
+                            <h3>Wisata Kuliner</h3>
+                            <p>Makanan Lokal, Pasar Tradisional</p>
+                        </div>
+                    </label>
+                </div>
+                <button type="submit" class="btn-submit">Simpan & Mulai Eksplorasi</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

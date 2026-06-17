@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Test ML Input</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        h1 {
+            font-family: serif;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        input, select {
+            padding: 8px;
+            width: 250px;
+            border: 1px solid #999;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        input:focus, select:focus {
+            border-color: #3b99fc;
+            outline: none;
+            box-shadow: 0 0 3px #3b99fc;
+        }
+        button {
+            padding: 6px 12px;
+            border: 1px solid #777;
+            background-color: #e3e3e3;
+            cursor: pointer;
+            margin-top: 10px;
+            font-family: Arial, sans-serif;
+        }
+        button:hover {
+            background-color: #d4d4d4;
+        }
+    </style>
+</head>
+<body>
+    <h1>Input Data</h1>
+    <form action="{{ url_for('test_ml') }}" method="POST">
+        <div class="form-group">
+            <input type="number" name="jarak" placeholder="Jarak dari Kota Asal (km)" required step="any">
+        </div>
+        <div class="form-group">
+            <input type="number" name="durasi" placeholder="Durasi Hari" required step="any">
+        </div>
+        <div class="form-group">
+            <input type="number" name="jumlah" placeholder="Jumlah Orang" required step="any">
+        </div>
+        <div class="form-group">
+            <select name="kategori" required>
+                <option value="" disabled selected>Kategori Preferensi</option>
+                <option value="0">Budaya (0)</option>
+                <option value="1">Kuliner (1)</option>
+                <option value="2">Petualangan (2)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <select name="musim" required>
+                <option value="" disabled selected>Musim Kunjungan</option>
+                <option value="0">Akhir Pekan (0)</option>
+                <option value="1">Hari Biasa (1)</option>
+                <option value="2">Libur Panjang (2)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <select name="jenis" required>
+                <option value="" disabled selected>Jenis Rekomendasi</option>
+                <option value="0">Paket (0)</option>
+                <option value="1">Wisata (1)</option>
+            </select>
+        </div>
+        <button type="submit">Prediksi</button>
+    </form>
+</body>
+</html>

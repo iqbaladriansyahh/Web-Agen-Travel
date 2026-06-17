@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings – TRAVELLIP</title>
+  <meta name="description" content="Kelola booking perjalananmu. Lihat booking aktif dan riwayat perjalanan bersama TRAVELLIP." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/bookings.css') }}" />
+</head>
+<body>
+<div class="site-wrapper">
+
+  <!-- ========== TOP BAR ========== -->
+  <header class="topbar" id="top">
+    <a href="{{ url_for('home') }}" class="logo" aria-label="TRAVELLIP Home">
+      <div class="logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 3L3 10.5l6.75 2.25L12 21l2.25-6.75L21 3z" fill="#fff"/>
+        </svg>
+      </div>
+      <span class="logo-text">TRAVELLIP</span>
+    </a>
+    <div class="topbar-right">
+      {% if session.get('logged_in') %}
+        <button class="btn-signin" id="btn-signin" aria-label="Profile" onclick="window.location.href='{{ url_for('profile') }}'">
+          <div class="icon-user" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          Profile
+        </button>
+      {% else %}
+      <button class="btn-signin" id="btn-signin" aria-label="Sign In" onclick="window.location.href='{{ url_for('login') }}'">
+        <div class="icon-user" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        Sign In
+      </button>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" aria-label="Main Navigation">
+    <ul class="nav-links" role="list">
+      <li><a href="{{ url_for('home') }}" id="nav-home">HOME</a></li>
+      <li><a href="{{ url_for('destinations') }}" id="nav-destinations">DESTINATIONS</a></li>
+      <li><a href="{{ url_for('tours') }}" id="nav-tours">TOURS</a></li>
+      <li><a href="{{ url_for('bookings') }}" class="active" id="nav-bookings">MY BOOKINGS</a></li>
+    </ul>
+    <form class="search-bar" role="search" id="search-form" action="search.html" method="get">
+      <svg viewBox="0 0 24 24" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m21 21-4.35-4.35" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <input type="search" name="q" placeholder="Search" id="search-input" aria-label="Search destinations" autocomplete="off"/>
+    </form>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <section class="bookings-hero" id="bookings-hero">
+    <div class="bookings-hero-inner">
+      <h1 class="bookings-hero-title">My Bookings</h1>
+      <p class="bookings-hero-sub">Kelola semua perjalananmu dalam satu tempat.</p>
+    </div>
+  </section>
+
+  <!-- ========== BOOKINGS CONTENT ========== -->
+  {% if session.get('logged_in') %}
+  <main class="bookings-main" id="bookings-main">
+
+    <!-- TAB BAR -->
+    <div class="tab-bar" role="tablist" aria-label="Booking tabs">
+      <button class="tab-btn active" id="tab-current" role="tab" aria-selected="true" aria-controls="panel-current" onclick="switchTab('current')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="16" y1="2" x2="16" y2="6" stroke-linecap="round"/>
+          <line x1="8" y1="2" x2="8" y2="6" stroke-linecap="round"/>
+          <line x1="3" y1="10" x2="21" y2="10" stroke-linecap="round"/>
+        </svg>
+        Current
+        <span class="tab-count" id="count-current">{{ bookings|length }}</span>
+      </button>
+      <button class="tab-btn" id="tab-past" role="tab" aria-selected="false" aria-controls="panel-past" onclick="switchTab('past')">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polyline points="9 11 12 14 22 4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Past
+        <span class="tab-count" id="count-past">0</span>
+      </button>
+    </div>
+
+    <!-- ===== CURRENT PANEL ===== -->
+    <div class="tab-panel" id="panel-current" role="tabpanel" aria-labelledby="tab-current">
+
+      {% if bookings %}
+        {% for booking in bookings %}
+        <article class="booking-card" id="booking-{{ booking.id }}">
+          <div class="booking-card-img">
+            <img src="{{ url_for('static', filename=booking.dest_image) }}" alt="{{ booking.dest_name }}" loading="lazy"/>
+            <span class="booking-status status-{{ booking.status | lower }}">{{ booking.status }}</span>
+          </div>
+          <div class="booking-card-body">
+            <div class="booking-card-top">
+              <div>
+                <h2 class="booking-dest-name">{{ booking.dest_name }}</h2>
+                <p class="booking-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="12" cy="10" r="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Lihat detail untuk lokasi
+                </p>
+              </div>
+              <span class="booking-ref">#TRV-{{ booking.id }}</span>
+            </div>
+
+            <div class="booking-info-grid">
+              <div class="booking-info-item">
+                <span class="info-label">Tanggal</span>
+                <span class="info-value">{{ booking.booking_date }}</span>
+              </div>
+              <div class="booking-info-item">
+                <span class="info-label">Peserta</span>
+                <span class="info-value">{{ booking.num_people }} Orang</span>
+              </div>
+              <div class="booking-info-item">
+                <span class="info-label">Pembayaran</span>
+                <span class="info-value">{{ booking.payment_method }}</span>
+              </div>
+              <div class="booking-info-item">
+                <span class="info-label">Waktu Dipesan</span>
+                <span class="info-value">{{ booking.created_at[:10] }}</span>
+              </div>
+              <div class="booking-info-item">
+                <span class="info-label">Total</span>
+                <span class="info-value info-price">Rp {{ "{:,.0f}".format(booking.total_price).replace(',', '.') }}</span>
+              </div>
+            </div>
+
+            <div class="booking-card-actions">
+              <button class="btn-detail" id="detail-{{ booking.id }}">Lihat Detail</button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      {% else %}
+        <div style="text-align: center; padding: 50px 20px;">
+          <h3 style="color: var(--color-primary); font-family: var(--font-display);">Belum Ada Pesanan Aktif</h3>
+          <p style="color: var(--color-secondary);">Ayo temukan destinasi menarik untuk liburan Anda!</p>
+          <br>
+          <a href="{{ url_for('destinations') }}" style="display:inline-block; background: var(--color-primary); color: #fff; padding: 10px 20px; border-radius: 20px; text-decoration: none;">Jelajahi Destinasi</a>
+        </div>
+      {% endif %}
+
+    </div><!-- end panel-current -->
+
+    <!-- ===== PAST PANEL ===== -->
+    <div class="tab-panel hidden" id="panel-past" role="tabpanel" aria-labelledby="tab-past">
+
+      <!-- Past Booking 1 -->
+      <article class="booking-card past" id="booking-p1">
+        <div class="booking-card-img">
+          <img src="/static/images/dest_borobudur.png" alt="Borobudur" loading="lazy"/>
+          <span class="booking-status status-completed">Completed</span>
+        </div>
+        <div class="booking-card-body">
+          <div class="booking-card-top">
+            <div>
+              <h2 class="booking-dest-name">Borobudur, Magelang Regency</h2>
+              <p class="booking-location">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="10" r="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Magelang, Jawa Tengah, Indonesia
+              </p>
+            </div>
+            <span class="booking-ref">#TRV-19988</span>
+          </div>
+
+          <div class="booking-info-grid">
+            <div class="booking-info-item">
+              <span class="info-label">Check-in</span>
+              <span class="info-value">20 Jan 2025</span>
+            </div>
+            <div class="booking-info-item">
+              <span class="info-label">Check-out</span>
+              <span class="info-value">22 Jan 2025</span>
+            </div>
+            <div class="booking-info-item">
+              <span class="info-label">Durasi</span>
+              <span class="info-value">2 Malam</span>
+            </div>
+            <div class="booking-info-item">
+              <span class="info-label">Peserta</span>
+              <span class="info-value">3 Orang</span>
+            </div>
+            <div class="booking-info-item">
+              <span class="info-label">Tipe Paket</span>
+              <span class="info-value">Historic Site</span>
+            </div>
+            <div class="booking-info-item">
+              <span class="info-label">Total</span>
+              <span class="info-value info-price">Rp 6.750.000</span>
+            </div>
+          </div>
+
+          <!-- Rating -->
+          <div class="booking-rating" id="rating-p1">
+            <span class="rating-label">Ulasanmu:</span>
+            <div class="rating-stars" aria-label="Rating 4 dari 5">
+              <span class="rstar filled" aria-hidden="true">★</span>
+              <span class="rstar filled" aria-hidden="true">★</span>
+              <span class="rstar filled" aria-hidden="true">★</span>
+              <span class="rstar filled" aria-hidden="true">★</span>
+              <span class="rstar" aria-hidden="true">★</span>
+            </div>
+          </div>
+
+          <div class="booking-card-actions">
+            <button class="btn-detail" id="detail-p1">Lihat Detail</button>
+            <button class="btn-rebook" id="rebook-p1">Pesan Lagi</button>
+          </div>
+        </div>
+      </article>
+    </div><!-- end panel-past -->
+
+  </main>
+  {% else %}
+  <main class="bookings-main" style="text-align: center; padding: 120px 20px;">
+      <h2 style="font-family: var(--font-display); font-size: 2rem; color: var(--color-primary); margin-bottom: 16px;">Harap Login</h2>
+      <p style="color: var(--color-secondary); margin-bottom: 32px;">Anda harus masuk ke akun Anda untuk melihat pesanan.</p>
+      <button class="explore-btn" onclick="window.location.href='{{ url_for('login') }}'" style="background: var(--color-primary); color: var(--color-surface); padding: 12px 32px; border-radius: 99px; border: none; cursor: pointer; font-family: var(--font-body); font-weight: 600;">
+          Ke Halaman Login
+      </button>
+  </main>
+  {% endif %}
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="footer">
+    <nav class="footer-links" aria-label="Footer Navigation">
+      <a href="about.html" id="footer-about">About Us</a>
+      <div class="footer-divider" aria-hidden="true"></div>
+      <a href="privacy.html" id="footer-privacy">Privacy Policy</a>
+    </nav>
+  </footer>
+
+</div><!-- end .site-wrapper -->
+
+<script>
+  function switchTab(tab) {
+    const tabs = ['current', 'past'];
+    tabs.forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      document.getElementById('tab-' + t).setAttribute('aria-selected', t === tab);
+      document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,370 @@
+/* =========================================
+   TRAVELLIP – style.css
+   Global / Shared Styles
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
+
+/* =========== CSS RESET & BASE =========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Colors */
+  --color-bg: #faf8f5;
+  --color-surface: #ffffff;
+  --color-primary: #1a1a1a;
+  --color-secondary: #5a5a5a;
+  --color-accent: #c9a96e;
+  --color-accent-dark: #a07840;
+  --color-card-bg: #ffffff;
+  --color-hero-bg: #f0ebe2;
+  --color-footer-bg: #1a1a1a;
+  --color-footer-text: #e0d5c5;
+  --color-star: #f5a623;
+  --color-badge-bg: #f2ede5;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.09);
+  --shadow-btn: 0 2px 12px rgba(0, 0, 0, 0.15);
+
+  /* Misc */
+  --transition: 0.25s ease;
+  --font-body: 'Inter', sans-serif;
+  --font-display: 'Playfair Display', serif;
+
+  /* Layout – desktop default */
+  --section-px: 64px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =========== SITE WRAPPER =========== */
+.site-wrapper {
+  width: 100%;
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========== TOP BAR =========== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--section-px);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  color: var(--color-primary);
+  transition: opacity var(--transition);
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logo-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.logo-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+}
+
+.logo-text {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-signin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+
+.btn-signin:hover {
+  background: var(--color-badge-bg);
+}
+
+.btn-signin .icon-user {
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-signin .icon-user svg {
+  width: 22px;
+  height: 22px;
+  stroke: var(--color-primary);
+  fill: none;
+}
+
+/* =========== NAVBAR =========== */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--section-px);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 6px;
+}
+
+.nav-links li a {
+  display: block;
+  padding: 16px 20px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  border-bottom: 3px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-badge-bg);
+  border: 1.5px solid rgba(0, 0, 0, 0.1);
+  border-radius: 28px;
+  padding: 10px 20px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-bar:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
+}
+
+.search-bar svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--color-secondary);
+  fill: none;
+  flex-shrink: 0;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--color-primary);
+  outline: none;
+  width: 180px;
+}
+
+.search-bar input::placeholder {
+  color: #aaa;
+}
+
+/* =========== FOOTER =========== */
+.footer {
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+  padding: 24px var(--section-px);
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.footer-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-footer-text);
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: var(--color-accent);
+}
+
+.footer-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* =========== SHARED ANIMATION =========== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================================
+   RESPONSIVE – Shared Components
+   ============================================= */
+
+/* ---- TABLET (681px – 1024px) ---- */
+@media (max-width: 1024px) {
+  :root {
+    --section-px: 36px;
+  }
+}
+
+/* ---- MOBILE (≤ 680px) ---- */
+@media (max-width: 680px) {
+  :root {
+    --section-px: 16px;
+  }
+
+  .topbar {
+    padding: 14px var(--section-px);
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .logo-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .logo-text {
+    font-size: 0.95rem;
+  }
+
+  .btn-signin {
+    font-size: 0.88rem;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .btn-signin .icon-user {
+    width: 34px;
+    height: 34px;
+  }
+
+  .btn-signin .icon-user svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .navbar {
+    padding: 0 var(--section-px);
+  }
+
+  .nav-links li a {
+    padding: 12px 10px;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+  }
+
+  .search-bar input {
+    width: 100px;
+  }
+
+  .footer {
+    padding: 18px var(--section-px);
+  }
+
+  .footer-links {
+    gap: 24px;
+  }
+
+  .footer-links a {
+    font-size: 0.8rem;
+  }
+}

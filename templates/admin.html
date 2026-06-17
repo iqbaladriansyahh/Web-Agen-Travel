@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - TRAVELLIP</title>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f4f4f4; margin: 0; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; vertical-align: top; }
+        th { background: #eee; }
+        .btn { padding: 6px 12px; cursor: pointer; border: none; border-radius: 4px; color: #fff; text-decoration: none; font-size: 14px; }
+        .btn-add { background: #28a745; margin-top: 10px; }
+        .btn-edit { background: #ffc107; color: #000; margin-top: 5px; }
+        .btn-delete { background: #dc3545; }
+        form { display: inline; }
+        input, textarea, select { padding: 8px; margin: 5px 0; width: 100%; box-sizing: border-box; font-family: inherit; border: 1px solid #ccc; border-radius: 4px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .full-width { grid-column: span 2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <a href="{{ url_for('logout') }}" style="float:right; margin-top:-40px; color: #dc3545; font-weight: bold; text-decoration: none;">Logout</a>
+        
+        <h3>Tambahkan Destinasi Wisata</h3>
+        <form action="{{ url_for('admin_add') }}" method="POST" enctype="multipart/form-data" style="display:block; background:#f9f9f9; padding:20px; border:1px solid #ddd; border-radius:8px; margin-bottom:30px;">
+            <div class="form-grid">
+                <div>
+                    <label>Nama Destinasi</label>
+                    <input type="text" name="name" placeholder="Contoh: Pantai Kuta" required>
+                </div>
+                <div>
+                    <label>Slug / ID unik (tanpa spasi)</label>
+                    <input type="text" name="slug" placeholder="Contoh: pantai-kuta" required>
+                </div>
+                <div>
+                    <label>Tipe</label>
+                    <select name="type">
+                        <option value="destination">Destination</option>
+                        <option value="tour">Tour Package</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Kategori</label>
+                    <select name="category">
+                        <option value="Wisata Budaya">Wisata Budaya (Destinasi)</option>
+                        <option value="Wisata Petualangan">Wisata Petualangan (Destinasi)</option>
+                        <option value="Wisata Kuliner">Wisata Kuliner (Destinasi)</option>
+                        <option value="Wisata Alam">Wisata Alam (Destinasi)</option>
+                        <option value="Paket Hemat">Paket Hemat (Tour)</option>
+                        <option value="Paket Standar">Paket Standar (Tour)</option>
+                        <option value="Paket Premium">Paket Premium (Tour)</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Lokasi</label>
+                    <input type="text" name="location" placeholder="Contoh: Bali">
+                </div>
+                <div>
+                    <label>Harga (Rp)</label>
+                    <input type="number" name="price" placeholder="Contoh: 500000">
+                </div>
+                <div>
+                    <label>Unggah Gambar</label>
+                    <input type="file" name="image" accept="image/*">
+                </div>
+                <div class="full-width">
+                    <label>Deskripsi Singkat</label>
+                    <textarea name="description" rows="3" placeholder="Tuliskan deskripsi..." required></textarea>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-add">Tambah Destinasi</button>
+        </form>
+
+        <h3>Daftar Destinasi & Tours</h3>
+        <table>
+            <tr>
+                <th width="5%">ID</th>
+                <th width="20%">Nama & Info</th>
+                <th width="55%">Deskripsi</th>
+                <th width="20%">Aksi</th>
+            </tr>
+            {% for dest in destinations %}
+            <tr>
+                <td>{{ dest['id'] }}</td>
+                <td>
+                    <strong>{{ dest['name'] }}</strong><br>
+                    <small style="color: #666;">Type: {{ dest['type'] }} | Kategori: {{ dest['category'] }}</small><br>
+                    <small style="color: #666;">Rp {{ "{:,.0f}".format(dest['price']) }}</small>
+                </td>
+                <td>
+                    <form action="{{ url_for('admin_edit', id=dest['id']) }}" method="POST">
+                        <textarea name="description" rows="3">{{ dest['description'] }}</textarea>
+                        <button type="submit" class="btn btn-edit">Simpan Deskripsi</button>
+                    </form>
+                </td>
+                <td style="text-align: center;">
+                    <form action="{{ url_for('admin_delete', id=dest['id']) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus destinasi ini?');">
+                        <button type="submit" class="btn btn-delete">Hapus Destinasi</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Destinations – TRAVELLIP</title>
+    <meta name="description" content="Jelajahi berbagai destinasi wisata menarik bersama TRAVELLIP." />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/destinations.css') }}" />
+</head>
+
+<body>
+    <div class="site-wrapper">
+
+        <!-- ========== TOP BAR ========== -->
+        <header class="topbar" id="top">
+            <a href="{{ url_for('home') }}" class="logo" aria-label="TRAVELLIP Home">
+                <div class="logo-icon" aria-hidden="true">
+                    <!-- Plane / compass icon -->
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 3L3 10.5l6.75 2.25L12 21l2.25-6.75L21 3z" fill="#fff" />
+                    </svg>
+                </div>
+                <span class="logo-text">TRAVELLIP</span>
+            </a>
+
+            <div class="topbar-right">
+                {% if session.get('logged_in') %}
+                <button class="btn-signin" id="btn-signin" aria-label="Profile" onclick="window.location.href='{{ url_for('profile') }}'">
+          <div class="icon-user" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          Profile
+        </button>
+                {% else %}
+                <button class="btn-signin" id="btn-signin" aria-label="Sign In"
+                    onclick="window.location.href='{{ url_for('login') }}'">
+                    <div class="icon-user" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    Sign In
+                </button>
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- ========== NAVBAR ========== -->
+        <nav class="navbar" aria-label="Main Navigation">
+            <ul class="nav-links" role="list">
+                <li><a href="{{ url_for('home') }}" id="nav-home">HOME</a></li>
+                <li><a href="{{ url_for('destinations') }}" class="active" id="nav-destinations">DESTINATIONS</a></li>
+                <li><a href="{{ url_for('tours') }}" id="nav-tours">TOURS</a></li>
+                <li><a href="{{ url_for('bookings') }}" id="nav-bookings">MY BOOKINGS</a></li>
+            </ul>
+
+            <form class="search-bar" role="search" id="search-form" action="search.html" method="get">
+                <svg viewBox="0 0 24 24" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="m21 21-4.35-4.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <input type="search" name="q" placeholder="Search" id="search-input" aria-label="Search destinations"
+                    autocomplete="off" />
+            </form>
+        </nav>
+
+        <!-- ========== HERO SLIDER ========== -->
+        <section class="hero" id="hero">
+            <div class="slides" id="slides">
+
+                <div class="slide">
+                    <img src="{{ url_for('static', filename='images/dest_kawah_putih.jpg') }}" alt="Kawah Putih" draggable="false">
+                    <div class="slide-overlay"></div>
+                    <div class="slide-caption">
+                        <h1>Kawah Putih</h1>
+                        <p>Kawah Putih (White Crater) is a striking volcanic crater lake and popular tourist destination
+                            located in Sugihmukti, Pasirjambu, Bandung Regency, West Java, Indonesia.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="{{ url_for('static', filename='images/dest_borobudur.png') }}" alt="Borobudur"
+                        draggable="false">
+                    <div class="slide-overlay"></div>
+                    <div class="slide-caption">
+                        <h1>Borobudur</h1>
+                        <p>Borobudur is a 9th-century Mahayana Buddhist temple in Magelang Regency, Central Java. It is
+                            the
+                            world's largest Buddhist temple and a UNESCO World Heritage Site.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="{{ url_for('static', filename='images/dest_komodo.png') }}" alt="Komodo Island"
+                        draggable="false">
+                    <div class="slide-overlay"></div>
+                    <div class="slide-caption">
+                        <h1>Komodo National Park</h1>
+                        <p>Home to the famous Komodo dragons, this UNESCO World Heritage Site in East Nusa Tenggara
+                            features
+                            stunning islands, turquoise waters, and remarkable biodiversity.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="{{ url_for('static', filename='images/dest_bromo.png') }}" alt="Bromo"
+                        draggable="false">
+                    <div class="slide-overlay"></div>
+                    <div class="slide-caption">
+                        <h1>Bromo Mountain</h1>
+                        <p>Mount Bromo is an active volcano in East Java rising 2,329 m above sea level. Its ethereal
+                            sea of
+                            sand and dramatic sunrise views make it one of Indonesia's most iconic destinations.</p>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <img src="https://images.unsplash.com/photo-1592364395653-83e648b20cc2?w=1400&q=80" alt="Kelimutu"
+                        draggable="false">
+                    <div class="slide-overlay"></div>
+                    <div class="slide-caption">
+                        <h1>Kelimutu Lakes</h1>
+                        <p>Kelimutu is a volcano in Flores, East Nusa Tenggara, famous for its three crater lakes that
+                            each
+                            hold water of strikingly different — and ever-changing — colors.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="slider-btn prev" id="prevBtn" aria-label="Previous">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </button>
+            <button class="slider-btn next" id="nextBtn" aria-label="Next">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </button>
+
+            <div class="slider-dots" id="dots"></div>
+        </section>
+
+        <!-- ========== FILTER BAR ========== -->
+        <div class="filter-bar">
+            <div class="filter-group">
+                <span class="filter-label">Region</span>
+                <select class="filter-select" id="filterRegion">
+                    <option value="all">All</option>
+                    <option value="east-java">East Java</option>
+                    <option value="west-java">West Java</option>
+                    <option value="central-java">Central Java</option>
+                    <option value="ntt">East Nusa Tenggara</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label">Budget</span>
+                <select class="filter-select" id="filterBudget">
+                    <option value="all">All</option>
+                    <option value="budget">Budget (&lt; Rp 200K)</option>
+                    <option value="mid">Mid (Rp 200K – 500K)</option>
+                    <option value="premium">Premium (&gt; Rp 500K)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- ========== DESTINATIONS GRID ========== -->
+        <section class="destinations-section">
+            <div class="section-meta">
+                <span class="section-count" id="resultCount">Showing 9 destinations</span>
+            </div>
+            <div class="dest-grid" id="destGrid"></div>
+        </section>
+
+        <!-- ========== RECOMMENDATIONS ========== -->
+        {% if recommendations %}
+        <section class="destinations-section" style="margin-top: 40px;">
+            <div class="section-meta">
+                <span class="section-count" style="font-size: 20px; font-weight: bold; color: var(--accent); font-family: 'Playfair Display', serif;">Recommendations for You</span>
+            </div>
+            <div class="dest-grid">
+                {% for d in recommendations %}
+                <div class="card">
+                    <img class="card-img" src="{{ url_for('static', filename=d['image']) }}" alt="{{ d['name'] }}" loading="lazy">
+                    <div class="card-body">
+                        <div class="card-title">{{ d['name'] }}</div>
+                        <div class="stars">
+                            {% for i in range(d['rating']) %}★{% endfor %}{% for i in range(5 - d['rating']) %}☆{% endfor %}
+                        </div>
+                        <p class="card-desc">{{ d['description'] }}</p>
+                        <a href="{{ url_for('dest_detail') }}?id={{ d['slug'] }}" class="explore-btn">Explore Details &rarr;</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ========== FOOTER ========== -->
+        <footer class="footer" id="footer">
+            <nav class="footer-links" aria-label="Footer Navigation">
+                <a href="about.html" id="footer-about">About Us</a>
+                <div class="footer-divider" aria-hidden="true"></div>
+                <a href="privacy.html" id="footer-privacy">Privacy Policy</a>
+            </nav>
+        </footer>
+
+    </div><!-- end site-wrapper -->
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        const dbDestinations = {{ destinations | tojson | safe }};
+        const destinations = dbDestinations.map(d => {
+            let budgetCat = 'budget';
+            if (d.price > 500000) budgetCat = 'premium';
+            else if (d.price > 200000) budgetCat = 'mid';
+            
+            let regionCat = 'all';
+            const loc = d.location.toLowerCase();
+            if (loc.includes('java')) {
+                if (loc.includes('east')) regionCat = 'east-java';
+                else if (loc.includes('central')) regionCat = 'central-java';
+                else if (loc.includes('west')) regionCat = 'west-java';
+            } else if (loc.includes('ntt')) {
+                regionCat = 'ntt';
+            }
+
+            return {
+                id: d.id,
+                name: d.name,
+                region: regionCat,
+                budget: budgetCat,
+                rating: d.rating,
+                desc: d.description,
+                img: "{{ url_for('static', filename='') }}" + d.image,
+                slug: d.slug
+            };
+        });
+
+        /* ── RENDER CARDS ────────────────────────────────────── */
+        function renderCards(items) {
+            const grid = document.getElementById('destGrid');
+            const count = document.getElementById('resultCount');
+            grid.innerHTML = '';
+
+            if (!items.length) {
+                grid.innerHTML = `
+    <div class="no-results">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <p>No destinations found for this filter.</p>
+    </div>`;
+                count.textContent = 'No destinations found';
+                return;
+            }
+
+            count.textContent = `Showing ${items.length} destination${items.length > 1 ? 's' : ''}`;
+
+            items.forEach((d, i) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = `${i * 0.06}s`;
+                card.innerHTML = `
+    <img class="card-img" src="${d.img}" alt="${d.name}" loading="lazy">
+    <div class="card-body">
+      <div class="card-title">${d.name}</div>
+      <div class="stars">${'★'.repeat(d.rating)}${'☆'.repeat(5 - d.rating)}</div>
+      <p class="card-desc">${d.desc}</p>
+      <a href="{{ url_for('dest_detail') }}?id=${d.slug}" class="explore-btn">Explore Details &rarr;</a>
+    </div>`;
+                grid.appendChild(card);
+            });
+        }
+
+        /* ── FILTER ──────────────────────────────────────────── */
+        function applyFilter() {
+            const region = document.getElementById('filterRegion').value;
+            const budget = document.getElementById('filterBudget').value;
+            const filtered = destinations.filter(d =>
+                (region === 'all' || d.region === region) &&
+                (budget === 'all' || d.budget === budget)
+            );
+            renderCards(filtered);
+        }
+
+        document.getElementById('filterRegion').addEventListener('change', applyFilter);
+        document.getElementById('filterBudget').addEventListener('change', applyFilter);
+        renderCards(destinations);
+
+        /* ── SLIDER ──────────────────────────────────────────── */
+        const slides = document.querySelectorAll('.slide');
+        const slidesTrack = document.getElementById('slides');
+        const dotsContainer = document.getElementById('dots');
+        let current = 0;
+        let autoTimer;
+
+        // Build dots
+        if (slides.length > 0) {
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => goTo(i));
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateSlider() {
+            slidesTrack.style.transform = `translateX(-${current * 100}%)`;
+            document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+            slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        }
+
+        function goTo(n) {
+            current = (n + slides.length) % slides.length;
+            updateSlider();
+            resetAuto();
+        }
+
+        function resetAuto() {
+            clearInterval(autoTimer);
+            autoTimer = setInterval(() => goTo(current + 1), 5000);
+        }
+
+        if (slides.length > 0) {
+            document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+            document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+            // Drag/swipe
+            let dragStartX = null, dragging = false, dragDelta = 0;
+            const hero = document.getElementById('hero');
+
+            hero.addEventListener('mousedown', e => { dragStartX = e.clientX; dragging = true; });
+            hero.addEventListener('mousemove', e => { if (dragging) dragDelta = e.clientX - dragStartX; });
+            hero.addEventListener('mouseup', () => {
+                if (dragging && Math.abs(dragDelta) > 50) goTo(dragDelta < 0 ? current + 1 : current - 1);
+                dragging = false; dragDelta = 0;
+            });
+            hero.addEventListener('mouseleave', () => { dragging = false; dragDelta = 0; });
+
+            hero.addEventListener('touchstart', e => { dragStartX = e.touches[0].clientX; }, { passive: true });
+            hero.addEventListener('touchend', e => {
+                const delta = e.changedTouches[0].clientX - dragStartX;
+                if (Math.abs(delta) > 50) goTo(delta < 0 ? current + 1 : current - 1);
+            });
+
+            // Init
+            slides[0].classList.add('active');
+            resetAuto();
+        }
+    </script>
+</body>
+
+</html>

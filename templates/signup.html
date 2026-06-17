@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Akun - Travellip</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #faf8f5;
+            --accent: #c9a96e;
+            --accent-hover: #a07840;
+            --accent-light: #f0ebe2;
+            --text-primary: #1a1a1a;
+            --text-secondary: #5a5a5a;
+            --border: #E2E8F0;
+            --border-focus: #c9a96e;
+            --success: #10B981;
+            --error: #EF4444;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-secondary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-primary);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-primary);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--accent-light) 0%, #FFFFFF 100%);
+            padding: 35px 30px 25px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            width: 65px;
+            height: 65px;
+            background: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            box-shadow: 0 4px 12px rgba(201, 169, 110, 0.25);
+        }
+
+        .logo i {
+            font-size: 30px;
+            color: var(--accent);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .header p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .alert {
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .alert-error {
+            background: #FEF2F2;
+            color: var(--error);
+            border: 1px solid #FECACA;
+        }
+
+        .alert-success {
+            background: #ECFDF5;
+            color: var(--success);
+            border: 1px solid #A7F3D0;
+        }
+
+        .alert i {
+            font-size: 18px;
+        }
+
+        .benefits {
+            background: var(--accent-light);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+        }
+
+        .benefits h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+        }
+
+        .benefits h3 i {
+            color: var(--accent);
+        }
+
+        .benefits-list {
+            list-style: none;
+        }
+
+        .benefits-list li {
+            padding: 6px 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .benefits-list li i {
+            color: var(--success);
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-group label .required {
+            color: var(--error);
+            margin-left: 3px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9CA3AF;
+            font-size: 16px;
+            transition: color 0.3s;
+            z-index: 2;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 4px rgba(201, 169, 110, 0.15);
+        }
+
+        .form-group input.error {
+            border-color: var(--error);
+            background: #FEF2F2;
+        }
+
+        .form-group input.success {
+            border-color: var(--success);
+            background: #ECFDF5;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #9CA3AF;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+            z-index: 2;
+        }
+
+        .password-toggle:hover {
+            color: var(--accent);
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .password-strength.show {
+            display: block;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        .password-strength-bar.weak {
+            width: 33%;
+            background: var(--error);
+        }
+
+        .password-strength-bar.medium {
+            width: 66%;
+            background: #F59E0B;
+        }
+
+        .password-strength-bar.strong {
+            width: 100%;
+            background: var(--success);
+        }
+
+        .password-hints {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: none;
+        }
+
+        .password-hints.show {
+            display: block;
+        }
+
+        .password-hints ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .password-hints li {
+            padding: 2px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .password-hints li::before {
+            content: '•';
+            color: var(--accent);
+        }
+
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 24px;
+            padding: 14px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .terms input {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .terms label {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .terms a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-signup {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 6px 16px rgba(201, 169, 110, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(201, 169, 110, 0.4);
+        }
+
+        .btn-signup:active {
+            transform: translateY(0);
+        }
+
+        .btn-signup:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            margin: 24px 0;
+            text-align: center;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider span {
+            background: var(--bg-primary);
+            padding: 0 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-signup {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 14px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: var(--bg-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .social-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .social-btn i {
+            font-size: 18px;
+        }
+
+        .social-btn.google i {
+            color: #DB4437;
+        }
+
+        .login-link {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .login-link a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.3s;
+        }
+
+        .back-home:hover {
+            transform: translateX(-5px);
+        }
+
+        .loading {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .btn-signup.loading .btn-text {
+            display: none;
+        }
+
+        .btn-signup.loading .loading {
+            display: block;
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                padding: 25px 20px;
+            }
+
+            .header {
+                padding: 25px 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .social-signup {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="{{ url_for('home') }}" class="back-home">
+        <i class="fas fa-arrow-left"></i>
+        <span>Kembali ke Beranda</span>
+    </a>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <i class="fas fa-plane-departure"></i>
+            </div>
+            <h1>Buat Akun Baru</h1>
+            <p>Mulai petualangan Anda bersama Travellip</p>
+        </div>
+
+        <div class="form-container">
+            <div id="alertContainer"></div>
+
+            <div class="benefits">
+                <h3><i class="fas fa-gift"></i> Keuntungan Bergabung:</h3>
+                <ul class="benefits-list">
+                    <li><i class="fas fa-check-circle"></i> Akses ke penawaran eksklusif</li>
+                    <li><i class="fas fa-check-circle"></i> Booking lebih cepat dan mudah</li>
+                    <li><i class="fas fa-check-circle"></i> Riwayat perjalanan tersimpan</li>
+                    <li><i class="fas fa-check-circle"></i> Diskon spesial untuk member</li>
+                </ul>
+            </div>
+
+            <form id="signupForm" action="{{ url_for('signup') }}" method="POST">
+                <div class="form-group">
+                    <label for="fullname">Nama Lengkap <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="text" id="fullname" name="fullname" placeholder="Masukkan nama lengkap Anda"
+                            required autocomplete="name">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Alamat Email <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" name="email" placeholder="nama@email.com" required
+                            autocomplete="email">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" name="password" placeholder="Minimal 8 karakter" required
+                            autocomplete="new-password" minlength="8">
+                        <i class="fas fa-lock"></i>
+                        <button type="button" class="password-toggle"
+                            onclick="togglePassword('password', 'togglePassIcon')">
+                            <i class="fas fa-eye" id="togglePassIcon"></i>
+                        </button>
+                    </div>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="password-strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div class="password-hints" id="passwordHints">
+                        <ul>
+                            <li>Minimal 8 karakter</li>
+                            <li>Gunakan kombinasi huruf dan angka</li>
+                            <li>Gunakan huruf besar dan kecil</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Konfirmasi Password <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <input type="password" id="confirmPassword" name="confirmPassword"
+                            placeholder="Ulangi password Anda" required autocomplete="new-password">
+                        <i class="fas fa-lock"></i>
+                        <button type="button" class="password-toggle"
+                            onclick="togglePassword('confirmPassword', 'toggleConfIcon')">
+                            <i class="fas fa-eye" id="toggleConfIcon"></i>
+                        </button>
+                    </div>
+                    <div id="passwordMatchError"
+                        style="color: var(--error); font-size: 12px; margin-top: 6px; display: none;">
+                        <i class="fas fa-exclamation-circle"></i> Password tidak cocok
+                    </div>
+                </div>
+
+                <div class="terms">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">
+                        Saya setuju dengan <a href="#">Syarat & Ketentuan</a> dan <a href="#">Kebijakan Privasi</a>
+                        Travellip
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-signup" id="signupBtn">
+                    <span class="btn-text">Daftar Sekarang</span>
+                    <div class="loading"></div>
+                </button>
+            </form>
+
+            <div class="divider">
+                <span>atau daftar dengan</span>
+            </div>
+
+            <div class="social-signup">
+                <button class="social-btn google" onclick="socialSignup('google')">
+                    <i class="fab fa-google"></i>
+                    <span>Google</span>
+                </button>
+            </div>
+
+            <p class="login-link">
+                Sudah punya akun? <a href="{{ url_for('login') }}">Masuk di sini</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        const passInput = document.getElementById('password');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthBox = document.getElementById('passwordStrength');
+        const hints = document.getElementById('passwordHints');
+
+        passInput.addEventListener('focus', () => {
+            strengthBox.classList.add('show');
+            hints.classList.add('show');
+        });
+
+        passInput.addEventListener('input', function () {
+            const val = this.value;
+            let score = 0;
+            if (val.length >= 8) score++;
+            if (val.match(/[a-z]/) && val.match(/[A-Z]/)) score++;
+            if (val.match(/[0-9]/)) score++;
+            if (val.match(/[^a-zA-Z0-9]/)) score++;
+
+            strengthBar.className = 'password-strength-bar';
+            if (val.length > 0) {
+                if (score <= 1) strengthBar.classList.add('weak');
+                else if (score <= 3) strengthBar.classList.add('medium');
+                else strengthBar.classList.add('strong');
+            }
+
+            validateMatch();
+        });
+
+        const confInput = document.getElementById('confirmPassword');
+        confInput.addEventListener('input', validateMatch);
+
+        function validateMatch() {
+            const err = document.getElementById('passwordMatchError');
+            const field = document.getElementById('confirmPassword');
+            if (confInput.value.length > 0) {
+                if (passInput.value !== confInput.value) {
+                    err.style.display = 'block';
+                    field.classList.add('error');
+                    field.classList.remove('success');
+                } else {
+                    err.style.display = 'none';
+                    field.classList.remove('error');
+                    field.classList.add('success');
+                }
+            }
+        }
+
+        function showAlert(msg, type = 'error') {
+            const box = document.getElementById('alertContainer');
+            const icon = type === 'error' ? 'fa-exclamation-circle' : 'fa-check-circle';
+            box.innerHTML = `<div class="alert alert-${type}"><i class="fas ${icon}"></i><span>${msg}</span></div>`;
+            setTimeout(() => box.innerHTML = '', 5000);
+        }
+
+        document.getElementById('signupForm').addEventListener('submit', function (e) {
+            const btn = document.getElementById('signupBtn');
+            if (passInput.value !== confInput.value) {
+                e.preventDefault();
+                showAlert('Password dan konfirmasi password tidak cocok');
+                return;
+            }
+            if (!document.getElementById('terms').checked) {
+                e.preventDefault();
+                showAlert('Anda harus menyetujui syarat dan ketentuan');
+                return;
+            }
+
+            btn.classList.add('loading');
+            btn.disabled = true;
+        });
+
+        function socialSignup(p) { showAlert(`Daftar dengan ${p} sedang dalam pengembangan`); }
+
+        document.querySelectorAll('input').forEach(inp => {
+            inp.addEventListener('focus', () => {
+                const lbl = inp.parentElement.parentElement.querySelector('label');
+                if (lbl) lbl.style.color = 'var(--accent)';
+            });
+            inp.addEventListener('blur', () => {
+                const lbl = inp.parentElement.parentElement.querySelector('label');
+                if (lbl) lbl.style.color = 'var(--text-primary)';
+            });
+        });
+
+        document.getElementById('email').addEventListener('blur', function () {
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (this.value.length > 0) {
+                if (regex.test(this.value)) {
+                    this.classList.remove('error');
+                    this.classList.add('success');
+                } else {
+                    this.classList.add('error');
+                    this.classList.remove('success');
+                }
+            }
+        });
+
+        // Tampilkan error dari server jika ada
+        {% if request.args.get('error') %}
+        window.addEventListener('DOMContentLoaded', () => {
+            showAlert("{{ request.args.get('error') }}", 'error');
+        });
+        {% endif %}
+    </script>
+</body>
+
+</html>

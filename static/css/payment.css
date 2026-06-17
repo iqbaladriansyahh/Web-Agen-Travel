@@ -1,0 +1,334 @@
+/* RESET & BASE STYLES */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(rgba(20, 50, 20, 0.4), rgba(20, 50, 20, 0.6)), url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1400') center/cover fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px;
+}
+
+/* MAIN CONTAINER */
+.payment-container {
+    display: flex;
+    width: 100%;
+    max-width: 1100px;
+    background: #FFFFFF;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0px 20px 50px rgba(0, 0, 0, 0.3);
+    min-height: 600px;
+}
+
+/* LEFT SECTION - ORDER SUMMARY */
+.summary-section {
+    flex: 4;
+    background: #1C221F; /* Dark green/grey */
+    color: #FFFFFF;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.summary-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: #F8FAF9;
+}
+
+.summary-items {
+    flex-grow: 1;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    color: #D1D5D2;
+}
+
+.summary-row.total {
+    border-top: 1px solid #4E5953;
+    padding-top: 20px;
+    margin-top: 20px;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #c9a96e; /* Home page accent */
+}
+
+.summary-label {
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-label small {
+    font-size: 0.8rem;
+    color: #9AA39E;
+    margin-top: 4px;
+}
+
+.btn-cancel {
+    color: #9AA39E;
+    text-decoration: none;
+    font-size: 0.95rem;
+    display: inline-block;
+    margin-top: 30px;
+    transition: color 0.2s;
+}
+
+.btn-cancel:hover {
+    color: #FFFFFF;
+}
+
+/* RIGHT SECTION - PAYMENT METHODS */
+.payment-section {
+    flex: 6;
+    background: #F8F9FA;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.payment-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2D3732;
+    margin-bottom: 30px;
+}
+
+/* Method Tabs */
+.method-tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.method-tab {
+    flex: 1;
+    background: #FFFFFF;
+    border: 2px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #4B5563;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.method-tab i {
+    font-size: 2rem;
+    color: #6B7280;
+    transition: color 0.2s;
+}
+
+.method-tab:hover {
+    border-color: #D1D5DB;
+}
+
+.method-tab.active {
+    border-color: #c9a96e;
+    color: #c9a96e;
+    box-shadow: 0 4px 12px rgba(201, 169, 110, 0.15);
+}
+
+.method-tab.active i {
+    color: #c9a96e;
+}
+
+/* Content Area */
+.tab-content {
+    display: none;
+    flex-grow: 1;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Form Elements */
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6B7280;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.input-control {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    color: #111827;
+    background: #FFFFFF;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-control:focus {
+    border-color: #c9a96e;
+}
+
+.row-inputs {
+    display: flex;
+    gap: 20px;
+}
+
+.row-inputs .input-group {
+    flex: 1;
+}
+
+/* Bank List */
+.bank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.bank-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 16px 24px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.bank-item:hover {
+    border-color: #c9a96e;
+}
+
+.bank-item input[type="radio"] {
+    transform: scale(1.3);
+    accent-color: #c9a96e;
+}
+
+.bank-logo {
+    width: 50px;
+    height: 35px;
+    background: #F3F4F6;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+    color: #fff;
+}
+
+.bca .bank-logo { background: #003366; }
+.mandiri .bank-logo { background: #F7941E; }
+.bni .bank-logo { background: #005E6A; }
+
+.bank-name {
+    font-weight: 600;
+    color: #374151;
+    font-size: 1.1rem;
+}
+
+/* QRIS */
+.qris-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #FFFFFF;
+    border: 2px dashed #D1D5DB;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+}
+
+.qris-img {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+}
+
+.qris-text {
+    font-weight: 600;
+    color: #4B5563;
+}
+
+/* Footer Section */
+.payment-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 40px;
+}
+
+.secure-badge {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.secure-badge i {
+    color: #c9a96e;
+    font-size: 1.2rem;
+    margin-top: 4px;
+}
+
+.secure-text {
+    font-size: 0.85rem;
+    color: #6B7280;
+    line-height: 1.4;
+    max-width: 250px;
+}
+
+.secure-text strong {
+    color: #374151;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.btn-checkout {
+    background: #f5a623; /* Bintang / tombol home page */
+    color: #111;
+    padding: 16px 48px;
+    border: none;
+    border-radius: 8px; /* Lebih kotak seperti di BookNow.png */
+    font-weight: 700;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    text-decoration: none;
+}
+
+.btn-checkout:hover {
+    transform: translateY(-2px);
+    background: #e59715;
+}
+
+@media (max-width: 900px) {
+    .payment-container {
+        flex-direction: column;
+    }
+}

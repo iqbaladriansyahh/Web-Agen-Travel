@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hasil Prediksi ML</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            font-family: serif;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .result-box {
+            padding: 20px;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+            display: inline-block;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .pred-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d18a3a;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #3b99fc;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Hasil Prediksi Model</h1>
+    <div class="result-box">
+        Kategori rekomendasi yang diprediksi oleh Random Forest adalah: <br><br>
+        <span class="pred-text">{{ prediction }}</span>
+    </div>
+    <br>
+    <a href="{{ url_for('test_ml') }}">&larr; Kembali ke Form Input</a>
+</body>
+
+</html>

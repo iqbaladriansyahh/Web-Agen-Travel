@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - TRAVELLIP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="site-wrapper">
+
+    <!-- ========== TOP BAR ========== -->
+    <header class="topbar" id="top">
+      <a href="{{ url_for('home') }}" class="logo" aria-label="TRAVELLIP Home">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 3L3 10.5l6.75 2.25L12 21l2.25-6.75L21 3z" fill="#fff" />
+          </svg>
+        </div>
+        <span class="logo-text">TRAVELLIP</span>
+      </a>
+
+      <div class="topbar-right">
+        {% if session.get('logged_in') %}
+        <button class="btn-signin" id="btn-signin" aria-label="Profile" onclick="window.location.href='{{ url_for('profile') }}'">
+          <div class="icon-user" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          Profile
+        </button>
+        {% else %}
+        <button class="btn-signin" id="btn-signin" aria-label="Sign In" onclick="window.location.href='{{ url_for('login') }}'">
+          <div class="icon-user" aria-hidden="true">
+            <svg viewBox="0 0 24 24" stroke-width="2" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="7" r="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          Sign In
+        </button>
+        {% endif %}
+      </div>
+    </header>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" aria-label="Main Navigation">
+      <ul class="nav-links" role="list">
+        <li><a href="{{ url_for('home') }}" id="nav-home">HOME</a></li>
+        <li><a href="{{ url_for('destinations') }}" id="nav-destinations">DESTINATIONS</a></li>
+        <li><a href="{{ url_for('tours') }}" id="nav-tours">TOURS</a></li>
+        <li><a href="{{ url_for('bookings') }}" id="nav-bookings">MY BOOKINGS</a></li>
+      </ul>
+
+      <form class="search-bar" role="search" id="search-form" action="search.html" method="get">
+        <svg viewBox="0 0 24 24" stroke-width="2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="m21 21-4.35-4.35" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <input type="search" name="q" placeholder="Search" id="search-input" aria-label="Search destinations"
+          autocomplete="off" />
+      </form>
+    </nav>
+
+    <!-- ========== PROFILE SECTION ========== -->
+    <div class="profile-banner"></div>
+
+    <div class="profile-main">
+        <!-- Left Section: Profile Details -->
+        <div class="left-col">
+            <div class="profile-pic">
+                <img src="{{ user['profile_pic'] }}" alt="Avatar" id="profile-img">
+            </div>
+            
+            <label class="btn-change-photo" for="photo-upload">
+                <i class="fas fa-pencil-alt"></i> Ubah
+            </label>
+            <input type="file" id="photo-upload" accept="image/*" onchange="previewPhoto(event)" style="display: none;">
+            
+            <h1 class="profile-name">{{ user['username'] }}</h1>
+
+            <div class="profile-details">
+                <div class="detail-group">
+                    <span class="detail-label">Email</span>
+                    <div class="detail-value-row">
+                        <span class="detail-value">{{ user['email'] }}</span>
+                        <i class="fas fa-pencil-alt edit-icon" onclick="enterEditMode()"></i>
+                    </div>
+                </div>
+                
+                <div class="detail-group">
+                    <span class="detail-label">Phone</span>
+                    <div class="detail-value-row">
+                        <span class="detail-value">{{ user['phone'] }}</span>
+                        <i class="fas fa-pencil-alt edit-icon" onclick="enterEditMode()"></i>
+                    </div>
+                </div>
+                
+                <div class="detail-group" style="margin-top: 10px;">
+                    <span class="detail-label" style="margin-bottom: 5px;">Identity (Date of Birth/Gender)</span>
+                    <div class="identity-row">
+                        <div class="identity-col">
+                            <span class="detail-label" style="font-weight: 400; font-size: 0.85rem;">Date of Birth</span>
+                            <div class="detail-value-row">
+                                <span class="detail-value">{{ user['dob'] }}</span>
+                                <i class="fas fa-pencil-alt edit-icon" onclick="enterEditMode()"></i>
+                            </div>
+                        </div>
+                        <div class="identity-col">
+                            <span class="detail-label" style="font-weight: 400; font-size: 0.85rem;">Gender</span>
+                            <div class="detail-value-row">
+                                <span class="detail-value" id="gender-text">{{ user['gender'] }}</span>
+                                <select id="gender-select" style="display:none; padding: 5px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-primary); color: var(--text-primary); outline: none;">
+                                    <option value="Laki-laki">Laki-laki</option>
+                                    <option value="Perempuan">Perempuan</option>
+                                </select>
+                                <i class="fas fa-pencil-alt edit-icon" onclick="enterEditMode()"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="detail-group" style="margin-top: 10px;">
+                    <span class="detail-label">Address</span>
+                    <div class="detail-value-row align-top">
+                        <span class="detail-value">{{ user['address'] }}</span>
+                        <i class="fas fa-pencil-alt edit-icon" onclick="enterEditMode()"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-actions" id="edit-actions" style="display: none;">
+                <button class="btn-save" onclick="saveProfile()">Save Profile</button>
+                <button class="btn-cancel" onclick="cancelEdit()">Cancel</button>
+            </div>
+
+            <button id="logout-btn" onclick="window.location.href='{{ url_for('logout') }}'" class="btn-logout-full">
+                <i class="fas fa-sign-out-alt"></i> Sign Out
+            </button>
+        </div>
+
+        <!-- Right Section: Dashboard Grid -->
+        <div class="right-col">
+            <div class="dashboard-grid">
+                
+                <!-- Wishlist Column -->
+                <div class="dashboard-col">
+                    <h2 class="section-title">My Wishlist</h2>
+                    <div class="wishlist-cards">
+                        {% for item in wishlists %}
+                        <div class="w-card">
+                            <div class="w-img">
+                                <img src="{{ url_for('static', filename=item['image']) }}" alt="{{ item['name'] }}">
+                                <div class="heart-icon"><i class="fas fa-heart"></i></div>
+                            </div>
+                            <div class="w-info">
+                                <h3>{{ item['name'] }}</h3>
+                                <p>{{ item['description'][:60] }}...</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Reviews Column -->
+                <div class="dashboard-col">
+                    <h2 class="section-title">My Reviews</h2>
+                    <div class="review-cards">
+                        {% for review in reviews %}
+                        <div class="r-card">
+                            <div class="r-info">
+                                <h3>{{ review['dest_name'] }}</h3>
+                                <div class="stars">
+                                    {% for i in range(review['rating']) %}
+                                    <i class="fas fa-star"></i>
+                                    {% endfor %}
+                                </div>
+                                <p>{{ review['comment'] }}</p>
+                            </div>
+                            <img src="{{ url_for('static', filename=review['dest_image']) }}" alt="Review Image" class="r-img">
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer" id="footer">
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="about.html" id="footer-about">About Us</a>
+        <div class="footer-divider" aria-hidden="true"></div>
+        <a href="privacy.html" id="footer-privacy">Privacy Policy</a>
+      </nav>
+    </footer>
+
+  </div><!-- end .site-wrapper -->
+
+  <script>
+    function enterEditMode() {
+        document.getElementById('edit-actions').style.display = 'flex';
+        document.getElementById('logout-btn').style.display = 'none';
+
+        // Make text editable
+        const fields = document.querySelectorAll('.detail-value:not(#gender-text), .profile-name');
+        fields.forEach(field => {
+            field.contentEditable = "true";
+            field.classList.add('editable');
+            // Save original value in case of cancel
+            if (!field.hasAttribute('data-original')) {
+                field.setAttribute('data-original', field.innerText);
+            }
+        });
+
+        const genderText = document.getElementById('gender-text');
+        const genderSelect = document.getElementById('gender-select');
+        genderText.style.display = 'none';
+        genderSelect.style.display = 'inline-block';
+        
+        let currentGender = genderText.innerText.trim();
+        if (currentGender === "Male" || currentGender === "Laki-laki") {
+            genderSelect.value = "Laki-laki";
+        } else if (currentGender === "Female" || currentGender === "Perempuan") {
+            genderSelect.value = "Perempuan";
+        }
+        
+        if (!genderText.hasAttribute('data-original')) {
+            genderText.setAttribute('data-original', currentGender);
+        }
+    }
+
+    function cancelEdit() {
+        document.getElementById('edit-actions').style.display = 'none';
+        document.getElementById('logout-btn').style.display = 'flex';
+
+        // Revert edits
+        const fields = document.querySelectorAll('.detail-value:not(#gender-text), .profile-name');
+        fields.forEach(field => {
+            field.contentEditable = "false";
+            field.classList.remove('editable');
+            if (field.hasAttribute('data-original')) {
+                field.innerText = field.getAttribute('data-original');
+            }
+        });
+
+        const genderText = document.getElementById('gender-text');
+        const genderSelect = document.getElementById('gender-select');
+        genderText.style.display = 'inline';
+        genderSelect.style.display = 'none';
+        if (genderText.hasAttribute('data-original')) {
+            genderText.innerText = genderText.getAttribute('data-original');
+        }
+    }
+
+    function saveProfile() {
+        // Save logic
+        const fields = document.querySelectorAll('.detail-value:not(#gender-text), .profile-name');
+        fields.forEach(field => {
+            field.contentEditable = "false";
+            field.classList.remove('editable');
+            // Update original to new value
+            field.setAttribute('data-original', field.innerText);
+        });
+        
+        const genderText = document.getElementById('gender-text');
+        const genderSelect = document.getElementById('gender-select');
+        genderText.innerText = genderSelect.value;
+        genderText.setAttribute('data-original', genderSelect.value);
+        genderText.style.display = 'inline';
+        genderSelect.style.display = 'none';
+
+        document.getElementById('edit-actions').style.display = 'none';
+        document.getElementById('logout-btn').style.display = 'flex';
+        alert('Profile saved successfully!');
+    }
+
+    function previewPhoto(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('profile-img').src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    }
+  </script>
+</body>
+</html>

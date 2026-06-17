@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TRAVELLIP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/payment.css') }}">
+</head>
+
+<body>
+
+    <div class="payment-container">
+
+        <!-- Left Section: Order Summary -->
+        <div class="summary-section">
+            <div>
+                <h2 class="summary-title">Order Summary</h2>
+
+                <div class="summary-items">
+                    <!-- Package Info -->
+                    <div class="summary-row" style="margin-bottom: 40px; align-items: flex-start;">
+                        <div class="summary-label">
+                            <span id="summary-title" style="font-weight: 600; color: #FFF; font-size: 1.1rem;">Sailing
+                                Komodo Premium 3D2N</span>
+                            <small id="summary-meta-1">2 Persons • 3 Days 2 Nights</small>
+                            <small id="summary-meta-2">10 Mei 2026 - 12 Mei 2026</small>
+                        </div>
+                    </div>
+
+                    <!-- Price Details -->
+                    <div class="summary-row">
+                        <span>Base Price</span>
+                        <span id="summary-base">Rp 7.000.000</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxes & Fees (11%)</span>
+                        <span id="summary-tax">Rp 770.000</span>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>TOTAL</span>
+                        <span id="summary-total">Rp 7.770.000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Back Link -->
+            <a href="javascript:history.back()" class="btn-cancel">
+                <i class="fas fa-arrow-left" style="margin-right: 8px;"></i> Cancel and Return
+            </a>
+        </div>
+
+        <!-- Right Section: Payment Methods -->
+        <div class="payment-section">
+            <h2 class="payment-title">Select Payment Method</h2>
+
+            <!-- Tabs -->
+            <div class="method-tabs">
+                <div class="method-tab active" onclick="switchTab('Credit Card', this)">
+                    <i class="far fa-credit-card"></i>
+                    <span>Credit Card</span>
+                </div>
+                <div class="method-tab" onclick="switchTab('Bank Transfer', this)">
+                    <i class="fas fa-university"></i>
+                    <span>Bank Transfer</span>
+                </div>
+                <div class="method-tab" onclick="switchTab('Scan QRIS', this)">
+                    <i class="fas fa-qrcode"></i>
+                    <span>QRIS</span>
+                </div>
+            </div>
+
+            <!-- Tab Content: Credit Card -->
+            <div id="tab-credit-card" class="tab-content active">
+                <div class="input-group">
+                    <label class="input-label">Card Number</label>
+                    <input type="text" class="input-control" placeholder="•••• •••• •••• 1234">
+                </div>
+                <div class="row-inputs">
+                    <div class="input-group">
+                        <label class="input-label">Valid Thru</label>
+                        <input type="text" class="input-control" placeholder="MM/YY">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">CVV</label>
+                        <input type="password" class="input-control" placeholder="•••">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Bank Transfer -->
+            <div id="tab-bank-transfer" class="tab-content">
+                <div class="bank-list">
+                    <label class="bank-item bca">
+                        <input type="radio" name="bank" checked>
+                        <div class="bank-logo">BCA</div>
+                        <span class="bank-name">Bank Central Asia</span>
+                    </label>
+                    <label class="bank-item mandiri">
+                        <input type="radio" name="bank">
+                        <div class="bank-logo">MDR</div>
+                        <span class="bank-name">Bank Mandiri</span>
+                    </label>
+                    <label class="bank-item bni">
+                        <input type="radio" name="bank">
+                        <div class="bank-logo">BNI</div>
+                        <span class="bank-name">Bank Negara Indonesia</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Tab Content: QRIS -->
+            <div id="tab-qris" class="tab-content">
+                <div class="qris-container">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg"
+                        alt="QRIS Code" class="qris-img">
+                    <span class="qris-text">Scan QR Code using GoPay, OVO, or Dana</span>
+                </div>
+            </div>
+
+            <!-- Footer / Checkout -->
+            <div class="payment-footer">
+                <div class="secure-badge">
+                    <i class="fas fa-lock"></i>
+                    <div class="secure-text">
+                        <strong>Secure Payment</strong>
+                        We use industry standard encryption to protect your data.
+                    </div>
+                </div>
+                <form id="checkoutForm" action="{{ url_for('payment') }}" method="POST" style="display:inline;">
+                    <input type="hidden" name="dest_id" id="hidden_dest_id">
+                    <input type="hidden" name="persons" id="hidden_persons">
+                    <input type="hidden" name="dates" id="hidden_dates">
+                    <input type="hidden" name="total" id="hidden_total">
+                    <input type="hidden" name="method" id="hidden_method" value="credit-card">
+                    <button type="button" class="btn-checkout" onclick="processCheckout()">Checkout</button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Interactive Tabs Logic -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Load Data from LocalStorage
+            const dataStr = localStorage.getItem('orderSummary');
+            if (dataStr) {
+                const data = JSON.parse(dataStr);
+                document.getElementById('summary-title').innerText = data.title;
+                document.getElementById('summary-meta-1').innerText = `${data.persons} Person(s) • ${data.duration}`;
+                document.getElementById('summary-meta-2').innerText = data.dates;
+                document.getElementById('summary-base').innerText = data.basePriceStr;
+                document.getElementById('summary-tax').innerText = data.taxStr;
+                document.getElementById('summary-total').innerText = data.totalStr;
+
+                // Set hidden inputs for the form
+                document.getElementById('hidden_dest_id').value = data.dest_id || 1;
+                document.getElementById('hidden_persons').value = data.persons || 1;
+                document.getElementById('hidden_dates').value = data.dates || '';
+                // clean up Rp format for total
+                const totalClean = data.totalStr.replace(/[^0-9]/g, '');
+                document.getElementById('hidden_total').value = totalClean;
+            }
+        });
+
+        function switchTab(tabId, element) {
+            // Remove active from all tabs
+            document.querySelectorAll('.method-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // Add active to clicked tab
+            element.classList.add('active');
+
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // Show target content
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // Set hidden method input
+            document.getElementById('hidden_method').value = tabId;
+        }
+
+        function processCheckout() {
+            // Validasi bisa ditambahkan di sini
+            if (!localStorage.getItem('orderSummary')) {
+                alert("Tidak ada pesanan aktif!");
+                return;
+            }
+            alert('Payment Successful! Processing your booking...');
+            document.getElementById('checkoutForm').submit();
+        }
+    </script>
+
+</body>
+
+</html>
